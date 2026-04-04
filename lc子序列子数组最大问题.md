@@ -113,17 +113,20 @@ class Solution {
 ```
 
 ## 1143. 最长公共子序列
+> 注意和 lc#72 编辑距离很像，除了递推公式
 ```java
 class Solution {
     public int longestCommonSubsequence(String text1, String text2) {
-        int l1 = text1.length();
-        int l2 = text2.length();
+        int c = text1.length();
+        int r = text2.length();
 
-        int[][] dp = new int[l1 + 1][l2 + 1];
+        // 默认跟空串的公共子串长度是 0，来递推下一个，不需要像编辑距离那样两个 for 初始化 dp
+        int dp[][] = new int[r + 1][c + 1];
 
-        for (int i = 0; i < l1; ++i) {
-            for (int j = 0; j < l2; ++j) {
-                if (text1.charAt(i) == text2.charAt(j)) {
+        for (int i = 0; i < r; ++i) {
+            for (int j = 0; j < c; ++j) {
+                 // text1 对应的 c 是列，故使用 j 下标
+                if (text1.charAt(j) == text2.charAt(i)) {
                     dp[i + 1][j + 1] = dp[i][j] + 1;
                 } else {
                     dp[i + 1][j + 1] = Math.max(dp[i][j + 1], dp[i + 1][j]);
@@ -131,7 +134,7 @@ class Solution {
             }
         }
 
-        return dp[l1][l2];
+        return dp[r][c];
     }
 }
 ```
@@ -150,6 +153,7 @@ class Solution {
         for (int l = len - 1; l >= 0; --l) {
             for (int r = l; r < len; ++r) {
                 // 递推公式：获取左右两边同时向中心缩小1，对应dp的值
+                // 长度 3 时，内部只有 1 个字符，不需要看 dp[l+1][r-1]（因为 l+1 > r-1，访问会越界）
                 if ((s.charAt(l) == s.charAt(r)) && (r - l < 3 || dp[l + 1][r - 1])) {
                     dp[l][r] = true;
 
@@ -170,6 +174,7 @@ class Solution {
 
 
 ## 72. 编辑距离
+> 注意和 lc#1143 最长公共子串很相似
 ```java
 class Solution {
     public int minDistance(String word1, String word2) {
