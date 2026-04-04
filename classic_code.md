@@ -389,3 +389,35 @@ class Solution {
     }
 }
 ```
+
+### 编辑距离
+```java
+class Solution {
+    public int minDistance(String word1, String word2) {
+        int c = word1.length();
+        int r = word2.length();
+        int dp[][] = new int[r + 1][c + 1];
+
+        for (int i = 0; i <= c; ++i) {
+            dp[0][i] = i;
+        }
+
+        for (int j = 0; j <= r; ++j) {
+            dp[j][0] = j;
+        }
+
+        for (int i = 1; i <= r; ++i) {
+            for (int j = 1; j <= c; ++j) {
+                // 记住上面的 word1 对应的是列，故 word1 用的下标是 j
+                if (word1.charAt(j - 1) == word2.charAt(i - 1)) {
+                    dp[i][j] = dp[i - 1][j - 1];
+                } else {
+                    dp[i][j] = Math.min(Math.min(dp[i][j - 1], dp[i - 1][j]), dp[i - 1][j - 1]) + 1;
+                }
+            }
+        }
+
+        return dp[r][c];
+    }
+}
+```
