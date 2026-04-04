@@ -169,7 +169,7 @@ class Solution {
 ```
 
 
-### 72. 编辑距离
+## 72. 编辑距离
 ```java
 class Solution {
     public int minDistance(String word1, String word2) {
