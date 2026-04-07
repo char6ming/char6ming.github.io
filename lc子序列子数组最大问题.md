@@ -1,28 +1,32 @@
 ## 300. 最长递增子序列
 * 动态规划
   ```java
-  class Solution {
-    public int lengthOfLIS(int[] nums) {
-        if (nums.length == 0) return 0;
-        // dp[i] 表示以 nums[i] 结尾的最长递增子序列长度；
-        // 对于每个元素，检查前面所有比它小的元素，更新 dp[i]；
-        // 最终结果是 dp 数组中的最大值；
-        int[] dp = new int[nums.length];
-        Arrays.fill(dp, 1);
-        int maxAns = 1;
-        
-        for (int i = 1; i < nums.length; i++) {
-            for (int j = 0; j < i; j++) {
-                if (nums[i] > nums[j]) {
-                    dp[i] = Math.max(dp[i], dp[j] + 1);
+    class Solution {
+        public int lengthOfLIS(int[] nums) {
+            int dp[] = new int[nums.length];
+            Arrays.fill(dp, 1);
+            int res = 1;
+    
+            for (int r = 1; r < nums.length; ++r) {
+                for (int l = 0; l < r; ++l) {
+                    if (nums[l] < nums[r]) {
+                        // 递推公式在这里只能说明找到一个大于nums[l]的数nums[r]
+                        // 故在 dp[l] 基础上 + 1 （而不是 dp[r - 1] + 1）
+                        // 只有在问题强依赖长度时才会出现，比如：
+                        //      最大子数组和（连续）
+                        //      回文子串（连续）
+                        //      完全平方数（数值连续）
+                        // 它们的共同特点是：状态只和长度 / 连续区间有关，而不是和具体元素有关。
+    
+                        dp[r] = Math.max(dp[r], dp[l] + 1);
+                    }
                 }
+                res = Math.max(res, dp[r]);
             }
-            maxAns = Math.max(maxAns, dp[i]);
+    
+            return res;
         }
-        
-        return maxAns;
     }
-  }
   ```
 * 贪心 + 二分搜索
   ```java
