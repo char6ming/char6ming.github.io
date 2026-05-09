@@ -1,3 +1,26 @@
+## 153. 寻找旋转排序数组中的最小值
+```java
+class Solution {
+    public int findMin(int[] nums) {
+        int l = 0;
+        int r = nums.length - 1;
+
+        // 不可 l = r, 因为此时只有一个元素，就是结果，应该返回而不是还进入循环
+        while (l < r) {
+            int m = l + (r - l) / 2;
+            // 中间值大于最右边值（前半部分有序），逻辑最好写，否则需要很多判断
+            if (nums[m] > nums[r]) {
+                l = m + 1;  // nums[m] > nums[r]， 所以 m 不可能是全局最小
+            } else {
+                r = m;      // m 可能最小
+            }
+        }
+
+        return nums[l];
+    }
+}
+```
+
 ## 300. 最长递增子序列
 * 动态规划
   ```java
