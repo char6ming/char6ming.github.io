@@ -10,7 +10,7 @@ class Solution {
             int m = l + (r - l) / 2;
             // 中间值大于最右边值（前半部分有序），逻辑最好写，否则需要很多判断
             if (nums[m] > nums[r]) {
-                l = m + 1;  // nums[m] > nums[r]， 所以 m 不可能是全局最小
+                l = m + 1;  // nums[m] > nums[r]， 所以 m 不可能是全局最小（至少比 nums[r] 大）
             } else {
                 r = m;      // m 可能最小
             }
