@@ -41,6 +41,38 @@ void quick_sort (int a[], int left, int right)
     return;
 }
 ```
+## 105. 从前序与中序遍历序列构造二叉树
+```java
+class Solution {
+    public TreeNode buildTree(int[] preorder, int[] inorder) {
+        Map<Integer, Integer> inorderPosMap = new HashMap<>();
+
+        for (int i = 0; i < inorder.length; ++i) {
+            inorderPosMap.put(inorder[i], i);
+        }
+
+        return doBuild(preorder, new int[]{0}, inorder, 0, inorder.length - 1, inorderPosMap);
+    }
+
+    TreeNode doBuild (int[] preorder, int[]preIdx, int[] inorder, int left, int right, Map<Integer, Integer> inorderPosMap) 
+    {
+        // 且记只能用中序边界判定，而不是用前序，中序收敛快
+        if (left > right) {
+            return null;
+        }
+
+        int val         = preorder[preIdx[0]++];
+        TreeNode n      = new TreeNode(val);
+
+        int inorderIdx  = inorderPosMap.get(val);
+
+        n.left  = doBuild(preorder, preIdx, inorder, left, inorderIdx - 1, inorderPosMap);
+        n.right = doBuild(preorder, preIdx, inorder, inorderIdx + 1, right, inorderPosMap);
+
+        return n;
+    }
+}
+```
 
 ## 215. 数组中的第K个最大元素
 ```java
