@@ -22,6 +22,54 @@ void shuffle(int* arr, int n) {
 }
 ```
 
+## 如何随机生成不重复的 10 个 100 以内的数字？
+```C
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+void swap(int* a, int* b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+void shuffle(int* arr, int n) {
+    for (int i = n - 1; i > 0; i--) {
+        int j = rand() % (i + 1);
+        swap(&arr[i], &arr[j]);
+    }
+}
+
+int* getRandomNumbers(int n, int max) {
+    int* arr = (int*)malloc((max - 1) * sizeof(int));
+    for (int i = 0; i < max - 1; i++) {
+        arr[i] = i + 1;
+    }
+    
+    shuffle(arr, max - 1);
+    
+    int* result = (int*)malloc(n * sizeof(int));
+    for (int i = 0; i < n; i++) {
+        result[i] = arr[i];
+    }
+    
+    free(arr);
+    return result;
+}
+
+int main() {
+    srand(time(NULL));
+    int* nums = getRandomNumbers(10, 100);
+    for (int i = 0; i < 10; i++) {
+        printf("%d ", nums[i]);
+    }
+    printf("\n");
+    free(nums);
+    return 0;
+}
+```
+
 ## 给定一个 foo 函数，60%的概率返回0，40%的概率返回1，如何利用 foo 函数实现一个 50% 返回 0 的函数？
 ```C
 int newFoo() {
