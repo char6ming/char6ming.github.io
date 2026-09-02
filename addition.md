@@ -309,3 +309,67 @@ int main() {
     return 0;
 }
 ```
+## josn 深度
+
+```java
+    int maxDepth(Object o) {
+        if (null == o) {
+          return 1;
+        }
+
+        if (o instanceof String || o instanceof Number || o instanceof Boolean) {
+            return 1;
+        }
+
+        int max = 0;
+
+        if (o instanceof List) {
+            for (Object e: (List<?>)o) {
+                max = Math.max(max, maxDepth(e));
+            }
+
+            return 1 + max;
+        }
+
+        if (o instanceof Map) {
+            for (Object e: ((Map<?, ?>) o).values()) {
+                max = Math.max(max, maxDepth(e));
+            }
+
+            return 1 + max;
+        }
+
+        return 1;
+    }
+
+    int maxDepthIt (Object o) {
+        if (null == o) {
+           return 1;
+        }
+
+        Queue<Object> q = new LinkedList<Object>(){{
+            offer(o);
+        }};
+
+        int res = 0;
+
+        while (!q.isEmpty()) {
+            int size = q.size();
+            res++;
+
+            for (int i = 0; i < size; ++i) {
+                Object e = q.poll();
+
+                if (e instanceof List) {
+                    q.addAll((List<?>) e);
+                }
+
+                if (e instanceof Map) {
+                    q.addAll(((Map<?,?>) e).values());
+                }
+            }
+        }
+
+        return res;
+    }
+```
