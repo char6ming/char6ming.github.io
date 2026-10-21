@@ -126,7 +126,21 @@ class Solution {
 ```
 
 
-## 二分查找
+## 704 二分查找
+
+
+
+| 阶段 | 题目 | 学到什么 |
+| :--- | :--- | :--- |
+| **基础** | [LC 704. 二分查找](https://leetcode.cn/problems/binary-search/) | 掌握标准二分模板：`while (l <= r)`、`mid` 防溢出写法、收缩边界逻辑 |
+| **旋转数组入门** | [LC 33. 搜索旋转排序数组](https://leetcode.cn/problems/search-in-rotated-sorted-array/) | 学“判断哪半有序”：先比较 `nums[l] <= nums[m]`，再决定在有序半区还是无序半区搜索 |
+| | [LC 153. 寻找旋转数组最小值](https://leetcode.cn/problems/find-minimum-in-rotated-sorted-array/) | 学“与右端点比较”：`nums[m] > nums[r]` 则最小值在右，否则在左（含 `m`） |
+| **重复元素进阶** | [LC 81. 搜索旋转数组 II](https://leetcode.cn/problems/search-in-rotated-sorted-array-ii/) | 学“三指针相等时收缩”：`nums[l] == nums[m] == nums[r]` 时无法判断有序性，只能 `l++` `r--` |
+| | [LC 154. 寻找旋转数组最小值 II](https://leetcode.cn/problems/find-minimum-in-rotated-sorted-array-ii/) | 学“相等时收缩右边界”：`nums[m] == nums[r]` 时 `r--`，因为该位置不可能是唯一最小值 |
+| **边界扩展** | [LC 34. 查找元素第一个和最后位置](https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/) | 学“两次二分找边界”：分别找第一个 `>= target` 和第一个 `>= target+1` 的位置 |
+
+
+
 ```C
 int binary_search(int arr[], int len, int target) {
     if (arr == NULL || len <= 0) {
