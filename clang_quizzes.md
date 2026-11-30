@@ -169,9 +169,8 @@ char* my_strncpy(char *dest, const char *src, size_t n) {
 }
 ```
 
-## memcpy
+## memcmp
 ```C
-/* 返回长度 */
 int my_memcmp(const void *s1, const void *s2, size_t n) {
     if (s1 == NULL || s2 == NULL) return 0;
     const unsigned char *p1 = (const unsigned char *)s1;
@@ -186,8 +185,9 @@ int my_memcmp(const void *s1, const void *s2, size_t n) {
     }
     return 0;
 }
-
-
+```
+## memcpy
+```c
 void* my_memcpy(void *dest, const void *src, size_t n) {
     if (dest == NULL || src == NULL) return NULL;
     
